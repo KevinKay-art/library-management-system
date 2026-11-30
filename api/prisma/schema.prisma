@@ -1,3 +1,4 @@
+
 generator client {
   provider = "prisma-client-js"
 }
@@ -12,13 +13,29 @@ enum Role {
   LIBRARIAN
 }
 
+enum BorrowStatus {
+  PENDING
+  APPROVED
+  REJECTED
+  BORROWED
+  RETURNED
+}
+
+enum BookingStatus {
+  PENDING
+  CONFIRMED
+  CANCELLED
+}
+
 model User {
-  id        Int      @id @default(autoincrement())
-  name      String
-  email     String   @unique
-  password  String
-  role      Role     @default(PATRON)
-  createdAt DateTime @default(now())
+  id            Int            @id @default(autoincrement())
+  name          String
+  email         String         @unique
+  password      String
+  role          Role           @default(PATRON)
+  createdAt     DateTime       @default(now())
+  borrowRequests BorrowRequest[]
+  bookings      Booking[]
 }
 
 model Genre {
@@ -29,14 +46,60 @@ model Genre {
 }
 
 model Book {
-  id              Int      @id @default(autoincrement())
+  id              Int                  @id @default(autoincrement())
   title           String
   author          String
-  isbn            String   @unique
+  isbn            String               @unique
   publishedYear   Int?
-  totalCopies     Int      @default(1)
-  availableCopies Int      @default(1)
+  totalCopies     Int                  @default(1)
+  availableCopies Int                  @default(1)
   genreId         Int
-  genre           Genre    @relation(fields: [genreId], references: [id])
-  createdAt       DateTime @default(now())
+  genre           Genre                @relation(fields: [genreId], references: [id])
+  borrowItems     BorrowRequestItem[]
+  createdAt       DateTime             @default(now())
+}
+
+model BorrowRequest {
+  id          Int                 @id @default(autoincrement())
+  userId      Int
+  user        User                @relation(fields: [userId], references: [id])
+  status      BorrowStatus        @default(PENDING)
+  requestDate DateTime            @default(now())
+  dueDate     DateTime?
+  returnDate  DateTime?
+  fineAmount  Decimal             @default(0) @db.Decimal(10, 2)
+  items       BorrowRequestItem[]
+  createdAt   DateTime            @default(now())
+  updatedAt   DateTime            @updatedAt
+}
+
+model BorrowRequestItem {
+  id              Int          @id @default(autoincrement())
+  borrowRequestId Int
+  bookId          Int
+  borrowRequest   BorrowRequest @relation(fields: [borrowRequestId], references: [id], onDelete: Cascade)
+  book            Book         @relation(fields: [bookId], references: [id])
+
+  @@unique([borrowRequestId, bookId])
+}
+
+model Space {
+  id       Int       @id @default(autoincrement())
+  name     String    @unique
+  bookings Booking[]
+}
+
+model Booking {
+  id        Int           @id @default(autoincrement())
+  userId    Int
+  spaceId   Int
+  startAt   DateTime
+  endAt     DateTime
+  status    BookingStatus @default(PENDING)
+  user      User          @relation(fields: [userId], references: [id])
+  space     Space         @relation(fields: [spaceId], references: [id])
+  createdAt DateTime      @default(now())
+  updatedAt DateTime      @updatedAt
+
+  @@index([spaceId, startAt, endAt])
 }

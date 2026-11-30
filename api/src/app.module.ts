@@ -10,6 +10,9 @@ import { PrismaModule } from './prisma/prisma.module';
 import { GenresModule } from './genres/genres.module';
 import { AuthModule } from './auth/auth.module';
 import { UsersModule } from './users/users.module';
+import { BorrowRequestsModule } from './borrow-requests/borrow-requests.module';
+import { BookingsModule } from './bookings/bookings.module';
+
 
 export const { ObserveModule, ObserveInstrument } = createObserveModule();
 
@@ -26,6 +29,8 @@ export const { ObserveModule, ObserveInstrument } = createObserveModule();
     GenresModule,
     AuthModule,
     UsersModule,
+    BorrowRequestsModule,
+    BookingsModule,
   ],
   controllers: [AppController],
   providers: [AppService, PrismaService],
