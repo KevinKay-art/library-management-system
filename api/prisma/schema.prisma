@@ -1,4 +1,3 @@
-
 generator client {
   provider = "prisma-client-js"
 }
@@ -28,14 +27,15 @@ enum BookingStatus {
 }
 
 model User {
-  id            Int            @id @default(autoincrement())
-  name          String
-  email         String         @unique
-  password      String
-  role          Role           @default(PATRON)
-  createdAt     DateTime       @default(now())
+  id             Int             @id @default(autoincrement())
+  name           String
+  email          String          @unique
+  password       String
+  role           Role            @default(PATRON)
+  createdAt      DateTime        @default(now())
   borrowRequests BorrowRequest[]
-  bookings      Booking[]
+  bookings       Booking[]
+  reviews        Review[]
 }
 
 model Genre {
@@ -46,17 +46,18 @@ model Genre {
 }
 
 model Book {
-  id              Int                  @id @default(autoincrement())
+  id              Int                 @id @default(autoincrement())
   title           String
   author          String
-  isbn            String               @unique
+  isbn            String              @unique
   publishedYear   Int?
-  totalCopies     Int                  @default(1)
-  availableCopies Int                  @default(1)
+  totalCopies     Int                 @default(1)
+  availableCopies Int                 @default(1)
   genreId         Int
-  genre           Genre                @relation(fields: [genreId], references: [id])
+  genre           Genre               @relation(fields: [genreId], references: [id])
   borrowItems     BorrowRequestItem[]
-  createdAt       DateTime             @default(now())
+  createdAt       DateTime            @default(now())
+  reviews         Review[]
 }
 
 model BorrowRequest {
@@ -74,11 +75,11 @@ model BorrowRequest {
 }
 
 model BorrowRequestItem {
-  id              Int          @id @default(autoincrement())
+  id              Int           @id @default(autoincrement())
   borrowRequestId Int
   bookId          Int
   borrowRequest   BorrowRequest @relation(fields: [borrowRequestId], references: [id], onDelete: Cascade)
-  book            Book         @relation(fields: [bookId], references: [id])
+  book            Book          @relation(fields: [bookId], references: [id])
 
   @@unique([borrowRequestId, bookId])
 }
@@ -87,6 +88,7 @@ model Space {
   id       Int       @id @default(autoincrement())
   name     String    @unique
   bookings Booking[]
+  reviews  Review[]
 }
 
 model Booking {
@@ -99,7 +101,27 @@ model Booking {
   user      User          @relation(fields: [userId], references: [id])
   space     Space         @relation(fields: [spaceId], references: [id])
   createdAt DateTime      @default(now())
+  reviews   Review[]
   updatedAt DateTime      @updatedAt
 
   @@index([spaceId, startAt, endAt])
+}
+
+model Review {
+  id        Int      @id @default(autoincrement())
+  rating    Int
+  comment   String?
+  userId    Int
+  bookId    Int
+  user      User     @relation(fields: [userId], references: [id])
+  book      Book     @relation(fields: [bookId], references: [id])
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+  space     Space?   @relation(fields: [spaceId], references: [id])
+  spaceId   Int?
+  booking   Booking? @relation(fields: [bookingId], references: [id])
+  bookingId Int?
+
+  @@unique([userId, bookId])
+  @@index([bookId])
 }
