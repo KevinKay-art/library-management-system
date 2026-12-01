@@ -1,7 +1,9 @@
+
 import { Navigate, useLocation } from 'react-router-dom'
 
-function ProtectedRoute({ children }) {
+function ProtectedRoute({ children, librarianOnly = false }) {
   const token = localStorage.getItem('access_token')
+  const user = JSON.parse(localStorage.getItem('user') || 'null')
   const location = useLocation()
 
   if (!token) {
@@ -12,6 +14,10 @@ function ProtectedRoute({ children }) {
         replace
       />
     )
+  }
+
+  if (librarianOnly && user?.role !== 'LIBRARIAN') {
+    return <Navigate to="/" replace />
   }
 
   return children
