@@ -200,6 +200,14 @@ See [DEPLOYMENT.md](DEPLOYMENT.md) for deployment steps and configuration detail
 
 See [CONTRIBUTIONS.md](CONTRIBUTIONS.md) for the individual contributions made to this project.
 
+Project Presentation
+
+https://drive.google.com/file/d/1vo_jCCBzoCkZNMaiHv9VV8NiRSBlMFtE/view?usp=sharing
+
+## License
+
+This project was developed as part of a Library Management System capstone assignment.
+
 ## License
 
 This project was developed as part of a Library Management System capstone assignment.
