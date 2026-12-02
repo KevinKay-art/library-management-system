@@ -10,6 +10,26 @@ async function main() {
     { name: 'History', description: 'Historical events and biographies' },
     { name: 'Technology', description: 'Computing and modern technology' },
   ];
+    const bcrypt = require('bcrypt');
+
+  const librarianPassword = process.env.LIBRARIAN_PASSWORD;
+
+if (!librarianPassword) {
+  throw new Error('LIBRARIAN_PASSWORD is required');
+}
+
+const hashedPassword = await bcrypt.hash(librarianPassword, 10);
+
+  await prisma.user.upsert({
+    where: { email: 'librarian@library.com' },
+    update: { role: 'LIBRARIAN' },
+    create: {
+      name: 'Library Administrator',
+      email: 'librarian@library.com',
+      password: hashedPassword,
+      role: 'LIBRARIAN',
+    },
+  });
 
   for (const genre of genres) {
     await prisma.genre.upsert({
