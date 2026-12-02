@@ -2,9 +2,15 @@
 
 A full-stack library management application that allows patrons to explore books, manage reading lists, submit borrowing requests, book library spaces, and review books. Librarians can manage books, borrowing requests, and space bookings.
 
+## Live Application
+
+- **Frontend:** https://library-management-system-one-psi-90.vercel.app/
+- **Backend API:** https://library-management-system-s0f5.onrender.com
+- **Database:** PostgreSQL hosted on Neon.
+
 ## Features
 
-### Patron features
+### Patron Features
 - Browse and search the book catalogue.
 - Filter books by genre.
 - View individual book details and availability.
@@ -14,14 +20,14 @@ A full-stack library management application that allows patrons to explore books
 - Book available library spaces.
 - Submit book reviews and star ratings.
 
-### Librarian features
+### Librarian Features
 - Add, edit, and delete books.
 - Manage borrowing requests.
 - Approve or reject borrowing requests.
 - Mark borrowed books as returned.
 - Manage and review space bookings.
 
-### Additional features
+### Additional Features
 - JWT-based authentication.
 - Role-based access for patrons and librarians.
 - Persistent reading lists.
@@ -35,11 +41,13 @@ A full-stack library management application that allows patrons to explore books
 |---|---|
 | Frontend | React, Vite, JavaScript |
 | Backend | NestJS, TypeScript |
-| Database | PostgreSQL |
+| Database | PostgreSQL (Neon) |
 | ORM | Prisma |
 | Authentication | JWT, bcrypt |
 | Testing | Jest |
 | API communication | REST |
+| Frontend hosting | Vercel |
+| Backend hosting | Render |
 
 ## Project Structure
 
@@ -69,7 +77,7 @@ library-management-system/
 ### Prerequisites
 
 - Node.js and npm
-- PostgreSQL
+- PostgreSQL database
 - Git
 
 ### 1. Clone the repository
@@ -88,7 +96,7 @@ npm install
 
 Create an `.env` file using `.env.example` as a template. Configure the required database connection and authentication environment variables.
 
-Run the database migrations:
+Run database migrations:
 
 ```bash
 npx prisma migrate dev
@@ -137,13 +145,13 @@ The frontend runs locally at:
 
 ## Testing
 
-Run the backend unit tests from the `api` directory:
+Run backend unit tests from the `api` directory:
 
 ```bash
 npm test -- --runInBand
 ```
 
-Run the backend end-to-end tests:
+Run backend end-to-end tests:
 
 ```bash
 npm run test:e2e
@@ -151,27 +159,38 @@ npm run test:e2e
 
 ## Screenshots
 
-Add screenshots of the completed application in this section before final submission. Suggested screenshots include:
+Screenshots of the completed application should be included here before final submission.
+
+Suggested screenshots:
 
 - Home page and book catalogue.
 - Book details and reviews.
 - Reading list.
 - Borrowing request workflow.
-- Librarian dashboard.
+- Librarian borrowing management.
 - Space booking page.
+- Librarian space booking management.
 
 ## Deployment
 
-The application is currently running locally. Production deployment is still pending.
+The application is deployed using the following services:
 
-- **Live frontend URL:** Pending deployment.
-- **Live backend API URL:** Pending deployment.
+- **Frontend:** Vercel
+- **Backend:** Render
+- **Database:** Neon PostgreSQL
 
-See [DEPLOYMENT.md](DEPLOYMENT.md) for deployment preparation and instructions.
+Production URLs:
+
+- **Live frontend:** https://library-management-system-one-psi-90.vercel.app/
+- **Live backend:** https://library-management-system-s0f5.onrender.com
+
+The backend connects to the Neon PostgreSQL database, while the frontend communicates with the backend through the configured `VITE_API_URL` environment variable.
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for deployment steps and configuration details.
 
 ## Contributions
 
-See [CONTRIBUTIONS.md](CONTRIBUTIONS.md) for the individual contributions made by team members.
+See [CONTRIBUTIONS.md](CONTRIBUTIONS.md) for the individual contributions made to this project.
 
 ## License
 
