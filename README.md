@@ -198,15 +198,11 @@ See [DEPLOYMENT.md](DEPLOYMENT.md) for deployment steps and configuration detail
 
 ## Contributions
 
-See [CONTRIBUTIONS.md](CONTRIBUTIONS.md) for the individual contributions made to this project.
+See [CONTRIBUTIONS.md](https://github.com/KevinKay-art/library-management-system/blob/master/CONTRIBUTIONS.md) for the individual contributions made to this project.
 
-Project Presentation
+## Project Presentation
 
-https://drive.google.com/file/d/1vo_jCCBzoCkZNMaiHv9VV8NiRSBlMFtE/view?usp=sharing
-
-## License
-
-This project was developed as part of a Library Management System capstone assignment.
+[View or download the Library Management System Capstone Presentation (PDF)](https://drive.google.com/file/d/1vo_jCCBzoCkZNMaiHv9VV8NiRSBlMFtE/view?usp=sharing)
 
 ## License
 
