@@ -1,23 +1,94 @@
-import { useState } from 'react'
+
+import { useEffect, useState } from 'react'
+
+const API_URL = import.meta.env.VITE_API_URL
 
 function SpaceBookingPage() {
+  const [spaces, setSpaces] = useState([])
   const [space, setSpace] = useState('')
   const [date, setDate] = useState('')
   const [startTime, setStartTime] = useState('')
   const [endTime, setEndTime] = useState('')
   const [message, setMessage] = useState('')
+  const [loading, setLoading] = useState(false)
 
-  function handleSubmit(event) {
+  useEffect(() => {
+    async function fetchSpaces() {
+      try {
+        const response = await fetch(`${API_URL}/spaces`)
+
+        if (!response.ok) {
+          throw new Error('Could not load library spaces.')
+        }
+
+        const data = await response.json()
+        setSpaces(data)
+      } catch (error) {
+        setMessage(error.message)
+      }
+    }
+
+    fetchSpaces()
+  }, [])
+
+  async function handleSubmit(event) {
     event.preventDefault()
+    setMessage('')
 
-    if (endTime <= startTime) {
+    const startAt = new Date(`${date}T${startTime}`)
+    const endAt = new Date(`${date}T${endTime}`)
+
+    if (endAt <= startAt) {
       setMessage('End time must be later than start time.')
       return
     }
 
-    setMessage(
-      'Your booking details have been captured. Booking submission requires a backend booking endpoint.',
-    )
+    if (startAt <= new Date()) {
+      setMessage('Please select a future booking time.')
+      return
+    }
+
+    const token = localStorage.getItem('access_token')
+
+    if (!token) {
+      setMessage('Please log in before submitting a booking.')
+      return
+    }
+
+    setLoading(true)
+
+    try {
+      const response = await fetch(`${API_URL}/bookings`, {
+        method: 'POST',
+        headers: {
+          'Content-Type': 'application/json',
+          Authorization: `Bearer ${token}`,
+        },
+        body: JSON.stringify({
+          spaceId: Number(space),
+          startAt: startAt.toISOString(),
+          endAt: endAt.toISOString(),
+        }),
+      })
+
+      const data = await response.json()
+
+      if (!response.ok) {
+        throw new Error(
+          data.message || 'Booking could not be submitted.',
+        )
+      }
+
+      setMessage('Your booking has been submitted successfully.')
+      setSpace('')
+      setDate('')
+      setStartTime('')
+      setEndTime('')
+    } catch (error) {
+      setMessage(error.message)
+    } finally {
+      setLoading(false)
+    }
   }
 
   return (
@@ -34,16 +105,18 @@ function SpaceBookingPage() {
           required
         >
           <option value="">Choose a space</option>
-          <option value="Study Room 1">Study Room 1</option>
-          <option value="Study Room 2">Study Room 2</option>
-          <option value="Discussion Room">Discussion Room</option>
-          <option value="Reading Hall">Reading Hall</option>
+          {spaces.map((item) => (
+            <option key={item.id} value={item.id}>
+              {item.name}
+            </option>
+          ))}
         </select>
 
         <label htmlFor="date">Booking Date</label>
         <input
           id="date"
           type="date"
+          min={new Date().toLocaleDateString('en-CA')}
           value={date}
           onChange={(event) => setDate(event.target.value)}
           required
@@ -67,7 +140,9 @@ function SpaceBookingPage() {
           required
         />
 
-        <button type="submit">Submit Booking</button>
+        <button type="submit" disabled={loading || spaces.length === 0}>
+          {loading ? 'Submitting...' : 'Submit Booking'}
+        </button>
       </form>
 
       {message && <p role="status">{message}</p>}

@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { Link, useNavigate } from 'react-router-dom'
+import { Link, useLocation, useNavigate } from 'react-router-dom'
 
 const API_URL = import.meta.env.VITE_API_URL
 
@@ -9,6 +9,8 @@ function LoginPage() {
   const [message, setMessage] = useState('')
   const [loading, setLoading] = useState(false)
   const navigate = useNavigate()
+  const location = useLocation()
+const from = location.state?.from?.pathname || '/'
 
   async function handleSubmit(event) {
     event.preventDefault()
@@ -41,7 +43,7 @@ function LoginPage() {
       localStorage.setItem('access_token', data.access_token)
       localStorage.setItem('user', JSON.stringify(data.user))
 
-      navigate('/')
+      navigate(from, { replace: true })
     } catch (error) {
       setMessage(error.message || 'Unable to connect to the server')
     } finally {

@@ -1,5 +1,10 @@
 
-import { Injectable, NotFoundException, BadRequestException } from '@nestjs/common';
+import {
+  Injectable,
+  NotFoundException,
+  BadRequestException,
+  ConflictException,
+} from '@nestjs/common';
 import { Prisma } from '@prisma/client';
 import { PrismaService } from '../prisma/prisma.service';
 import { CreateBookDto } from './dto/create-book.dto';
@@ -112,11 +117,28 @@ export class BooksService {
   }
 
   // DELETE a book
+   // DELETE a book
+   // DELETE a book
   async remove(id: number) {
     await this.findOne(id);
+
+    const [borrowItems, reviews] = await Promise.all([
+      this.prisma.borrowRequestItem.count({
+        where: { bookId: id },
+      }),
+      this.prisma.review.count({
+        where: { bookId: id },
+      }),
+    ]);
+
+    if (borrowItems > 0 || reviews > 0) {
+      throw new ConflictException(
+        'This book cannot be deleted because it has borrowing history or reviews.',
+      );
+    }
 
     return this.prisma.book.delete({
       where: { id },
     });
   }
-}
+  }

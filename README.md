@@ -1,14 +1,45 @@
 # Library Management System
 
-A library management backend built with **NestJS**, **Prisma ORM**, and **PostgreSQL**.
+A full-stack library management application that allows patrons to explore books, manage reading lists, submit borrowing requests, book library spaces, and review books. Librarians can manage books, borrowing requests, and space bookings.
 
-## Technologies Used
+## Features
 
-- NestJS – Backend application framework
-- TypeScript – Programming language
-- Prisma ORM – Database access and schema management
-- PostgreSQL – Relational database
-- Neon – Hosted PostgreSQL database
+### Patron features
+- Browse and search the book catalogue.
+- Filter books by genre.
+- View individual book details and availability.
+- Register and log in securely.
+- Add and remove books from a personal reading list.
+- Submit borrowing requests and track their status.
+- Book available library spaces.
+- Submit book reviews and star ratings.
+
+### Librarian features
+- Add, edit, and delete books.
+- Manage borrowing requests.
+- Approve or reject borrowing requests.
+- Mark borrowed books as returned.
+- Manage and review space bookings.
+
+### Additional features
+- JWT-based authentication.
+- Role-based access for patrons and librarians.
+- Persistent reading lists.
+- Book reviews and ratings.
+- Borrowing due dates and overdue fine calculation.
+- Booking conflict validation.
+
+## Technology Stack
+
+| Area | Technology |
+|---|---|
+| Frontend | React, Vite, JavaScript |
+| Backend | NestJS, TypeScript |
+| Database | PostgreSQL |
+| ORM | Prisma |
+| Authentication | JWT, bcrypt |
+| Testing | Jest |
+| API communication | REST |
 
 ## Project Structure
 
@@ -20,85 +51,128 @@ library-management-system/
 │   │   ├── schema.prisma
 │   │   └── seed.ts
 │   ├── src/
-│   │   └── prisma/
-│   │       └── prisma.service.ts
-│   ├── .env.example
+│   └── test/
+├── client/
+│   ├── src/
+│   │   ├── components/
+│   │   ├── context/
+│   │   └── pages/
 │   └── package.json
+├── docs/
+├── CONTRIBUTIONS.md
+├── DEPLOYMENT.md
 └── README.md
 ```
 
-## Database Models
+## Local Setup Instructions
 
-The database contains the following models:
+### Prerequisites
 
-- **User:** Stores user information and assigns each user a role.
-- **Genre:** Stores book categories.
-- **Book:** Stores book information and references its genre.
+- Node.js and npm
+- PostgreSQL
+- Git
 
-The `Role` enum defines two roles: `PATRON` and `LIBRARIAN`.
+### 1. Clone the repository
 
-## Schema Decisions
+```bash
+git clone https://github.com/KevinKay-art/library-management-system.git
+cd library-management-system
+```
 
-The Book model references Genre through a `genreId` foreign key instead of embedding genre information directly inside each book.
-
-This design keeps the database normalized and avoids repeating genre information across multiple books. If a genre's details change, they only need to be updated in one place.
-
-The relationship also maintains referential integrity by ensuring that each book references an existing genre. Prisma makes it possible to query books together with their related genre information.
-
-## Database Setup
-
-1. Navigate to the API directory:
+### 2. Configure and run the backend
 
 ```bash
 cd api
-```
-
-2. Install dependencies:
-
-```bash
 npm install
 ```
 
-3. Create an `.env` file using `.env.example` as a template.
+Create an `.env` file using `.env.example` as a template. Configure the required database connection and authentication environment variables.
 
-4. Add your PostgreSQL connection string to `.env`.
-
-5. Run database migrations:
+Run the database migrations:
 
 ```bash
 npx prisma migrate dev
 ```
 
-6. Seed the database:
+Seed the database:
 
 ```bash
 npx prisma db seed
 ```
 
-## Running the Application
-
-From the `api` directory:
+Start the backend:
 
 ```bash
 npm run start:dev
 ```
 
-## Database Seeding
+The backend runs locally at:
 
-The seed script creates four genres and sixteen sample books across those genres.
+`http://localhost:3000`
 
-Run it using:
+### 3. Configure and run the frontend
+
+Open another terminal:
 
 ```bash
-npx prisma db seed
+cd client
+npm install
 ```
 
-## Environment Variables
+Create a `.env` file in the `client` directory containing:
 
-The application uses `DATABASE_URL` to connect to PostgreSQL.
+```env
+VITE_API_URL=http://localhost:3000
+```
 
-Never commit your actual `.env` file or expose database credentials. Use `.env.example` as a template.
+Start the frontend:
+
+```bash
+npm run dev
+```
+
+The frontend runs locally at:
+
+`http://localhost:5173`
+
+## Testing
+
+Run the backend unit tests from the `api` directory:
+
+```bash
+npm test -- --runInBand
+```
+
+Run the backend end-to-end tests:
+
+```bash
+npm run test:e2e
+```
+
+## Screenshots
+
+Add screenshots of the completed application in this section before final submission. Suggested screenshots include:
+
+- Home page and book catalogue.
+- Book details and reviews.
+- Reading list.
+- Borrowing request workflow.
+- Librarian dashboard.
+- Space booking page.
+
+## Deployment
+
+The application is currently running locally. Production deployment is still pending.
+
+- **Live frontend URL:** Pending deployment.
+- **Live backend API URL:** Pending deployment.
+
+See [DEPLOYMENT.md](DEPLOYMENT.md) for deployment preparation and instructions.
+
+## Contributions
+
+See [CONTRIBUTIONS.md](CONTRIBUTIONS.md) for the individual contributions made by team members.
 
 ## License
 
-This project was developed as part of a Library Management System assignment.
+This project was developed as part of a Library Management System capstone assignment.

@@ -63,7 +63,22 @@ async function main() {
     });
   }
 
-  console.log('Seed completed: 4 genres and 16 books.');
+    const spaces = [
+    { name: 'Study Room 1' },
+    { name: 'Study Room 2' },
+    { name: 'Discussion Room' },
+    { name: 'Reading Hall' },
+  ];
+
+  for (const space of spaces) {
+    await prisma.space.upsert({
+      where: { name: space.name },
+      update: {},
+      create: space,
+    });
+  }
+
+  console.log('Seed completed: 4 genres, 16 books, and 4 spaces.');
 }
 
 main()
