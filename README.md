@@ -159,18 +159,26 @@ npm run test:e2e
 
 ## Screenshots
 
-Screenshots of the completed application should be included here before final submission.
+### Homepage and Book Catalogue
+![Library homepage](screenshots/homepage.jpg)
 
-Suggested screenshots:
+### Manage Books
+![Manage books](screenshots/manage-books.jpg)
 
-- Home page and book catalogue.
-- Book details and reviews.
-- Reading list.
-- Borrowing request workflow.
-- Librarian borrowing management.
-- Space booking page.
-- Librarian space booking management.
+### Book Details and Reviews
+![Book details and reviews](screenshots/book-details-reviews.jpg)
 
+### Reading List
+![Reading list](screenshots/reading-list.jpg)
+
+### Borrow Requests Management
+![Borrow requests](screenshots/borrow-requests.jpg)
+
+### Book a Library Space
+![Book a space](screenshots/book-a-space.jpg)
+
+### Space Booking Management
+![Booking management](screenshots/booking-management.jpg)
 ## Deployment
 
 The application is deployed using the following services:
